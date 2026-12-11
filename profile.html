@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floral Hub - My Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h2>🌸 Floral Hub</h2>
+
+        <a href="index.html">Home</a>
+        <a href="cart.html">My Cart 🛒</a>
+        <a href="profile.html">My Profile</a>
+
+    </header>
+
+    <section class="profile-section">
+
+        <div class="profile-box">
+
+            <div class="profile-icon">👤</div>
+
+            <h1>My Profile</h1>
+
+            <p>Welcome to Floral Hub!</p>
+
+            <div class="profile-details">
+
+                <h3>Customer Information</h3>
+
+                <p><strong>Name:</strong> <span id="profileName">Guest User</span></p>
+
+                <p><strong>Email:</strong> <span id="profileEmail">Not Available</span></p>
+
+            </div>
+
+            <div class="profile-buttons">
+
+                <a href="cart.html">
+                    <button>My Shopping Cart 🛒</button>
+                </a>
+
+                <a href="index.html">
+                    <button>Continue Shopping 🌷</button>
+                </a>
+
+                <button onclick="logout()">Logout</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function logout() {
+
+    sessionStorage.removeItem("isLoggedIn");
+
+    alert("You have logged out successfully!");
+
+    window.location.href = "welcome.html";
+
+}
+    </script>
+    <script>
+    let customerName = localStorage.getItem("customerName");
+    let customerEmail = localStorage.getItem("customerEmail");
+
+    if (customerName) {
+        document.getElementById("profileName").textContent = customerName;
+    }
+
+    if (customerEmail) {
+        document.getElementById("profileEmail").textContent = customerEmail;
+    }
+</script>
+
+</body>
+</html>

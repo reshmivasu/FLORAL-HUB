@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Hub - Product Details</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>🌸 Floral Hub</h2>
+    <a href="index.html">Home</a>
+    <a href="cart.html">My Cart 🛒</a>
+</header>
+
+<section class="product-details">
+
+    <div class="details-image">
+        <img id="flowerImage" src="" alt="Flower">
+    </div>
+
+    <div class="details-info">
+
+        <h1 id="flowerName"></h1>
+
+        <h2 id="flowerPrice"></h2>
+
+        <p id="flowerDescription"></p>
+
+        <h3>Product Information</h3>
+
+        <p>Flower Name: <span id="flowerInfo"></span></p>
+        <p>Availability: In Stock</p>
+
+        <button id="cartButton">
+            Add to Cart 🛒
+        </button>
+
+        <br><br>
+
+        <a href="index.html">← Back to Shopping</a>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name") || "Flower";
+    const price = Number(params.get("price")) || 0;
+    const image = params.get("image") || "";
+    const description = params.get("description") || "Beautiful flower from Floral Hub.";
+
+    document.getElementById("flowerName").textContent = name;
+    document.getElementById("flowerPrice").textContent = "₹" + price;
+    document.getElementById("flowerImage").src = image;
+    document.getElementById("flowerImage").alt = name;
+    document.getElementById("flowerDescription").textContent = description;
+    document.getElementById("flowerInfo").textContent = name;
+
+    document.getElementById("cartButton").onclick = function() {
+        addToCart(name, price);
+    };
+</script>
+
+</body>
+</html>

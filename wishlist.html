@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floral Hub - My Wishlist</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <h2>🌸 Floral Hub</h2>
+
+        <a href="index.html">Home</a>
+        <a href="cart.html">My Cart 🛒</a>
+        <a href="profile.html">My Profile</a>
+        <a href="orders.html">My Orders</a>
+        <a href="reviews.html">Reviews ⭐</a>
+        <a href="wishlist.html">Wishlist ❤️</a>
+
+    </header>
+
+
+    <!-- WISHLIST SECTION -->
+
+    <section class="wishlist-section">
+
+        <h1>My Wishlist ❤️</h1>
+
+        <p>Save your favourite flowers and enjoy shopping!</p>
+
+        <div id="wishlist-container">
+
+            <h3>Your Wishlist is Empty!</h3>
+
+            <p>Add your favourite flowers to see them here.</p>
+
+        </div>
+
+    </section>
+    <script>
+function displayWishlist() {
+
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    let container = document.getElementById("wishlist-container");
+
+    if (wishlist.length === 0) {
+        container.innerHTML = `
+            <h3>Your Wishlist is Empty!</h3>
+            <p>Add your favourite flowers to see them here.</p>
+        `;
+        return;
+    }
+
+    container.innerHTML = "";
+
+    wishlist.forEach((item, index) => {
+
+        container.innerHTML += `
+            <div class="wishlist-card">
+                <img src="${item.image}" alt="${item.name}">
+                <h3>${item.name}</h3>
+                <p>Price: ₹${item.price}</p>
+
+                <button onclick="removeWishlistItem(${index})">
+                    Remove ❤️
+                </button>
+
+                <button onclick="wishlistAddToCart(${index})">
+                    Add to Cart 🛒
+                </button>
+            </div>
+        `;
+    });
+}
+
+function removeWishlistItem(index) {
+
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    wishlist.splice(index, 1);
+
+    localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+    displayWishlist();
+}
+
+function wishlistAddToCart(index) {
+
+    let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    let item = wishlist[index];
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existingItem = cart.find(product => product.name === item.name);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            name: item.name,
+            price: item.price,
+            quantity: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(item.name + " added to your Cart! 🛒");
+}
+
+displayWishlist();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floral Hub - Customer Reviews</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <h2>🌸 Floral Hub</h2>
+
+        <a href="index.html">Home</a>
+        <a href="cart.html">My Cart 🛒</a>
+        <a href="profile.html">My Profile</a>
+        <a href="orders.html">My Orders</a>
+        <a href="reviews.html">Reviews ⭐</a>
+
+    </header>
+
+
+    <!-- REVIEW SECTION -->
+
+    <section class="review-section">
+
+        <h1>Customer Reviews ⭐</h1>
+
+        <p>Share your experience with our beautiful flowers!</p>
+
+
+        <!-- REVIEW FORM -->
+
+        <div class="review-box">
+
+            <h2>Write Your Review 🌷</h2>
+
+            <form id="reviewForm">
+
+                <label>Customer Name</label>
+
+                <input type="text"
+                    id="reviewName"
+                    placeholder="Enter your name"
+                    required>
+
+
+                <label>Select Flower</label>
+
+                <select id="flowerName" required>
+
+                    <option value="">Choose a flower</option>
+
+                    <option>Red Rose</option>
+                    <option>Pink Tulip</option>
+                    <option>Sunflower</option>
+                    <option>Lily</option>
+                    <option>Pink Rose</option>
+                    <option>Lavender</option>
+                    <option>Jasmine</option>
+                    <option>Marigold</option>
+                    <option>Daisy</option>
+                    <option>Carnation</option>
+                    <option>Pavazhamalli</option>
+                    <option>Senbagam</option>
+                    <option>Sangu Poo</option>
+                    <option>Hibiscus</option>
+                    <option>Parijatham</option>
+                    <option>Mandarai</option>
+
+                </select>
+
+
+                <label>Give Your Rating</label>
+
+                <select id="rating" required>
+
+                    <option value="">Select Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Very Good</option>
+                    <option value="3">⭐⭐⭐ Good</option>
+                    <option value="2">⭐⭐ Average</option>
+                    <option value="1">⭐ Poor</option>
+
+                </select>
+
+
+                <label>Write Your Review</label>
+
+                <textarea id="reviewMessage"
+                    placeholder="Write your experience here..."
+                    required></textarea>
+
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+        </div>
+
+
+        <!-- CUSTOMER REVIEWS -->
+
+        <div class="reviews-display">
+
+            <h2>What Our Customers Say 💗</h2>
+
+            <div id="reviewsList">
+
+                <p>No reviews yet. Be the first to review!</p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <script>
+
+// Get saved reviews
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+// Get HTML elements
+let reviewForm = document.getElementById("reviewForm");
+let reviewsList = document.getElementById("reviewsList");
+
+// Automatically fill registered customer name
+let savedName = localStorage.getItem("customerName");
+
+if (savedName) {
+    document.getElementById("reviewName").value = savedName;
+}
+
+// Display reviews
+function displayReviews() {
+
+    reviewsList.innerHTML = "";
+
+    if (reviews.length === 0) {
+        reviewsList.textContent = "No reviews yet. Be the first to review!";
+        return;
+    }
+
+    reviews.forEach(function(review) {
+
+        let card = document.createElement("div");
+        card.className = "review-card";
+
+        let name = document.createElement("h3");
+        name.textContent = review.name;
+
+        let flower = document.createElement("p");
+        flower.textContent = "Flower: " + review.flower;
+
+        let stars = document.createElement("p");
+        stars.className = "review-stars";
+        stars.textContent = "⭐".repeat(review.rating);
+
+        let message = document.createElement("p");
+        message.textContent = review.message;
+
+        card.append(name, flower, stars, message);
+
+        reviewsList.appendChild(card);
+
+    });
+
+}
+
+// Submit review
+reviewForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("reviewName").value.trim();
+    let flower = document.getElementById("flowerName").value;
+    let rating = Number(document.getElementById("rating").value);
+    let message = document.getElementById("reviewMessage").value.trim();
+
+    if (!name || !flower || rating < 1 || rating > 5 || !message) {
+        alert("Please complete all review details!");
+        return;
+    }
+
+    let newReview = {
+        name: name,
+        flower: flower,
+        rating: rating,
+        message: message
+    };
+
+    reviews.push(newReview);
+
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+
+    alert("Thank you! Your review has been submitted successfully.");
+
+    reviewForm.reset();
+
+    if (savedName) {
+        document.getElementById("reviewName").value = savedName;
+    }
+
+    displayReviews();
+
+});
+
+// Show existing reviews
+displayReviews();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floral Hub - My Orders</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <h2>🌸 Floral Hub</h2>
+
+        <a href="index.html">Home</a>
+        <a href="cart.html">My Cart 🛒</a>
+        <a href="profile.html">My Profile</a>
+        <a href="orders.html">My Orders</a>
+
+    </header>
+
+    <section class="orders-section">
+
+        <h1>My Orders 🌷</h1>
+
+        <p>View your Floral Hub shopping orders here.</p>
+
+        <script>
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let orderList = document.getElementById("order-list");
+
+if (orders.length === 0) {
+
+    orderList.innerHTML = `
+        <h3>No orders yet!</h3>
+        <p>Your orders will appear here after checkout.</p>
+    `;
+
+} else {
+
+    orderList.innerHTML = "";
+
+    orders.forEach(function(order) {
+
+        let orderHTML = `
+            <div class="order-card">
+
+                <h3>Order ID: ${order.orderId}</h3>
+
+                <p><strong>Date:</strong> ${order.date}</p>
+
+                <h4>Purchased Flowers:</h4>
+        `;
+
+        order.items.forEach(function(item) {
+
+            orderHTML += `
+                <p>${item.name} - Quantity: ${item.quantity}</p>
+            `;
+
+        });
+
+        orderHTML += `
+                <h3>Total Amount: ₹${order.total}</h3>
+
+            </div>
+        `;
+
+        orderList.innerHTML += orderHTML;
+
+    });
+
+}
+
+</script>
+
+    </section>
+
+</body>
+
+</html>

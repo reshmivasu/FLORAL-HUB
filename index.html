@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floral Hub - Flower Shopping</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🌸 Floral Hub
+    </div>
+
+    <nav>
+        <a href="#home" class="active">⌂ Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-icons">
+
+        <a href="shop.html" title="Search">⌕</a>
+        <a href="cart.html" title="Cart">🛒</a>
+        <a href="profile.html" title="Profile">👤</a>
+        <a href="wishlist.html">❤️ Wishlist</a>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <img src="./Romantic Pink Rose Bouquet.png"
+         alt="Beautiful Flowers"
+         class="hero-image">
+
+    <div class="hero-content">
+
+        <h3>Fresh Flowers... ♡</h3>
+
+        <h1>Brighten Your Day</h1>
+
+        <p>
+            Shop your favourite flowers
+            and spread happiness!
+        </p>
+
+        <a href="product.html" class="shop-btn">
+            Shop Now →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICE SECTION -->
+
+<section class="services">
+
+    <div class="service-box">
+
+        <span>🚚</span>
+
+        <div>
+            <h3>Free Shipping</h3>
+            <p>On orders above ₹999</p>
+        </div>
+
+    </div>
+
+
+    <div class="service-box">
+
+        <span>🛡️</span>
+
+        <div>
+            <h3>Secure Payment</h3>
+            <p>100% Safe & Secure</p>
+        </div>
+
+    </div>
+
+
+    <div class="service-box">
+
+        <span>🎧</span>
+
+        <div>
+            <h3>24/7 Support</h3>
+            <p>We're here to help</p>
+        </div>
+
+    </div>
+
+
+    <div class="service-box">
+
+        <span>🎁</span>
+
+        <div>
+            <h3>Freshness Guaranteed</h3>
+            <p>Always Fresh Flowers</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- Flower Categories -->
+<section class="categories">
+
+    <h2>Shop By Categories</h2>
+    <p>Find the perfect flowers for every occasion</p>
+
+    <div class="category-container">
+
+        <div class="category-card">
+            <span>🌹</span>
+            <h3>Roses</h3>
+        </div>
+
+        <div class="category-card">
+            <span>🌷</span>
+            <h3>Tulips</h3>
+        </div>
+
+        <div class="category-card">
+            <span>🌻</span>
+            <h3>Sunflowers</h3>
+        </div>
+
+        <div class="category-card">
+            <span>💐</span>
+            <h3>Bouquets</h3>
+        </div>
+
+        <div class="category-card">
+            <span>🌺</span>
+            <h3>Exotic Flowers</h3>
+        </div>
+
+        <div class="category-card">
+            <span>🤍</span>
+            <h3>White Flowers</h3>
+        </div>
+
+    </div>
+
+</section>
+<div class="search-box">
+    <input
+        type="text"
+        id="flowerSearch"
+        placeholder="🔍 Search your favourite flowers..."
+        onkeyup="searchFlowers()"
+    >
+</div>
+<div class="view-all-box">
+    <button onclick="showAllFlowers()">View All Flowers 🌸</button>
+</div>
+<div class="product-container">
+    <!-- 1. Red Rose -->
+    <div class="product-card" data-category="roses">
+        <a href="product.html?name=Red%20Rose&price=50&image=rose.jpg&description=Beautiful%20red%20roses">
+            <img src="rose.jpg" alt="Red Rose">
+            <h3>Red Rose</h3>
+        </a>
+        <p>₹50</p>
+        <button onclick="addToCart('Red Rose', 50)">Add to Cart</button>
+        <button onclick="addToWishlist('Red Rose', 50, 'rose.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 2. Pink Tulip -->
+    <div class="product-card" data-category="tulips">
+        <a href="product.html?name=Pink%20Tulip&price=80&image=tulip.jpg&description=Beautiful%20pink%20tulips">
+            <img src="tulip.jpg" alt="Pink Tulip">
+            <h3>Pink Tulip</h3>
+        </a>
+        <p>₹80</p>
+        <button onclick="addToCart('Pink Tulip', 80)">Add to Cart</button>
+        <button onclick="addToWishlist('Pink Tulip', 80, 'tulip.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 3. Sunflower -->
+    <div class="product-card" data-category="sunflowers">
+        <a href="product.html?name=Sunflower&price=60&image=sunflower.jpg&description=Bright%20and%20beautiful%20sunflower">
+            <img src="sunflower.jpg" alt="Sunflower">
+            <h3>Sunflower</h3>
+        </a>
+        <p>₹60</p>
+        <button onclick="addToCart('Sunflower', 60)">Add to Cart</button>
+        <button onclick="addToWishlist('Sunflower', 60, 'sunflower.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 4. Lily -->
+    <div class="product-card" data-category="white">
+        <a href="product.html?name=Lily&price=120&image=lily.jpg&description=Elegant%20white%20lily">
+            <img src="lily.jpg" alt="Lily">
+            <h3>Lily</h3>
+        </a>
+        <p>₹120</p>
+        <button onclick="addToCart('Lily', 120)">Add to Cart</button>
+        <button onclick="addToWishlist('Lily', 120, 'lily.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 5. Pink Rose (Panneer Rose) -->
+    <div class="product-card" data-category="roses">
+        <a href="product.html?name=Pink%20Rose&price=150&image=pink%20rose.jpg&description=Beautiful%20pink%20Panneer%20Rose">
+            <img src="pink rose.jpg" alt="Pink Rose">
+            <h3>Pink Rose</h3>
+        </a>
+        <p>₹150</p>
+        <button onclick="addToCart('Pink rose', 150)">Add to Cart</button>
+        <button onclick="addToWishlist('Pink Rose', 150, 'pink rose.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 6. Lavender -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Lavender&price=100&image=lavender.jpg&description=Lovely%20purple%20lavender">
+            <img src="lavender.jpg" alt="Lavender">
+            <h3>Lavender</h3>
+        </a>
+        <p>₹100</p>
+        <button onclick="addToCart('Lavender', 100)">Add to Cart</button>
+        <button onclick="addToWishlist('Lavender', 100, 'lavender.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 7. Jasmine -->
+    <div class="product-card" data-category="white">
+        <a href="product.html?name=Jasmine&price=70&image=jasmine.jpg&description=Fragrant%20jasmine%20flowers">
+            <img src="jasmine.jpg" alt="Jasmine">
+            <h3>Jasmine</h3>
+        </a>
+        <p>₹70</p>
+        <button onclick="addToCart('Jasmine', 70)">Add to Cart</button>
+        <button onclick="addToWishlist('Jasmine', 70, 'jasmine.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 8. Marigold -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Marigold&price=40&image=marigold.jpg&description=Traditional%20Indian%20marigold">
+            <img src="marigold.jpg" alt="Marigold">
+            <h3>Marigold</h3>
+        </a>
+        <p>₹40</p>
+        <button onclick="addToCart('Marigold', 40)">Add to Cart</button>
+        <button onclick="addToWishlist('Marigold', 40, 'marigold.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 9. Daisy -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Daisy&price=90&image=daisy.jpg&description=Beautiful%20daisy%20flowers">
+            <img src="daisy.jpg" alt="Daisy">
+            <h3>Daisy</h3>
+        </a>
+        <p>₹90</p>
+        <button onclick="addToCart('Daisy', 90)">Add to Cart</button>
+        <button onclick="addToWishlist('Daisy', 90, 'daisy.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 10. Carnation -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Carnation&price=110&image=carnation.jpg&description=Beautiful%20carnation%20flowers">
+            <img src="carnation.jpg" alt="Carnation">
+            <h3>Carnation</h3>
+        </a>
+        <p>₹110</p>
+        <button onclick="addToCart('Carnation', 110)">Add to Cart</button>
+        <button onclick="addToWishlist('Carnation', 110, 'carnation.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 11. Pavazhamalli -->
+    <div class="product-card" data-category="white">
+        <a href="product.html?name=Pavazhamalli&price=200&image=pavalamalli(night-floweringjasmine).jpg&description=Traditional%20Pavazhamalli%20flowers">
+            <img src="pavalamalli(night-floweringjasmine).jpg" alt="Pavazhamalli">
+            <h3>Pavazhamalli</h3>
+        </a>
+        <p>₹200</p>
+        <button onclick="addToCart('pavalamalli(night-floweringjasmine)', 200)">Add to Cart</button>
+        <button onclick="addToWishlist('Pavazhamalli', 200, 'pavalamalli(night-floweringjasmine).jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 12. Senbagam -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Senbagam&price=100&image=senbagam(champak).webp&description=Traditional%20Senbagam%20flower">
+            <img src="senbagam(champak).webp" alt="Senbagam">
+            <h3>Senbagam</h3>
+        </a>
+        <p>₹100</p>
+        <button onclick="addToCart('senbagam(champak)', 100)">Add to Cart</button>
+        <button onclick="addToWishlist('Senbagam', 100, 'senbagam(champak).webp')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 13. Sangu Poo -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Sangu%20Poo&price=40&image=sangupoo(butterfly%20pea).jpg&description=Beautiful%20blue%20Sangu%20Poo">
+            <img src="sangupoo(butterfly pea).jpg" alt="Sangu Poo">
+            <h3>Sangu Poo</h3>
+        </a>
+        <p>₹40</p>
+        <button onclick="addToCart('sangupoo(butterfly pea)', 40)">Add to Cart</button>
+        <button onclick="addToWishlist('Sangu Poo', 40, 'sangupoo(butterfly pea).jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 14. Hibiscus -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Hibiscus&price=50&image=hibiscus.jpg&description=Beautiful%20Indian%20Hibiscus">
+            <img src="hibiscus.jpg" alt="Hibiscus">
+            <h3>Hibiscus</h3>
+        </a>
+        <p>₹50</p>
+        <button onclick="addToCart('hibiscus', 50)">Add to Cart</button>
+        <button onclick="addToWishlist('Hibiscus', 50, 'hibiscus.jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 15. Parijatham -->
+    <div class="product-card" data-category="white">
+        <a href="product.html?name=Parijatham&price=310&image=parijadham(parijat).jpg&description=Traditional%20Parijatham%20flower">
+            <img src="parijadham(parijat).jpg" alt="Parijatham">
+            <h3>Parijatham</h3>
+        </a>
+        <p>₹310</p>
+        <button onclick="addToCart('parijadham(parijat)', 310)">Add to Cart</button>
+        <button onclick="addToWishlist('Parijatham', 310, 'parijadham(parijat).jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+    <!-- 16. Mandarai -->
+    <div class="product-card" data-category="exotic">
+        <a href="product.html?name=Mandarai&price=80&image=mandarai(bauhinia).jpg&description=Beautiful%20Mandarai%20flower">
+            <img src="mandarai(bauhinia).jpg" alt="Mandarai">
+            <h3>Mandarai</h3>
+        </a>
+        <p>₹80</p>
+        <button onclick="addToCart('mandarai(bauhinia)', 80)">Add to Cart</button>
+        <button onclick="addToWishlist('Mandarai', 80, 'mandarai(bauhinia).jpg')">
+    ❤️ Add to Wishlist
+</button>
+    </div>
+
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

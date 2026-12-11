@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Hub - Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.replace("welcome.html");
+    }
+</script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2>🌸 Floral Hub</h2>
+        <a href="index.html">Home</a>
+    </header>
+
+    <section class="cart-section">
+
+        <h1>My Shopping Cart 🛒</h1>
+
+        <div id="cart-items"></div>
+
+        <h2 id="cart-total">Total: ₹0</h2>
+
+        <button onclick="checkout()">Proceed to Checkout</button>
+
+    </section>
+
+    <script src="script.js"></script>
+</div>
+
+</body>
+</html>
